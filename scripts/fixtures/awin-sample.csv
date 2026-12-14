@@ -1,0 +1,7 @@
+aw_product_id,merchant_name,product_name,aw_deep_link,merchant_image_url,search_price,rrp_price,merchant_category,ean,in_stock,valid_to
+1001,Lidl DE,"Kaffeevollautomat ""Barista""",https://www.awin1.com/pclick.php?p=1001,https://img.example/1001.jpg,199.99,299.99,Küche,,1,
+1002,Lidl DE,Erdbeeren 500g,https://www.awin1.com/pclick.php?p=1002,,2.49,3.99,Obst,4000000000001,1,
+1003,Lidl DE,Ohne Rabatt,https://www.awin1.com/pclick.php?p=1003,,5.00,5.00,Sonstiges,,1,
+1004,Kaufland.de,"Gartenstuhl, 2er Set",https://www.awin1.com/pclick.php?p=1004,https://img.example/1004.jpg,"49,99","79,99",Garten,,1,
+1005,Lidl DE,Ausverkauft,https://www.awin1.com/pclick.php?p=1005,,1.00,2.00,Sonstiges,,0,
+1006,Lidl DE,Abgelaufen,https://www.awin1.com/pclick.php?p=1006,,1.00,2.00,Sonstiges,,1,2020-01-01

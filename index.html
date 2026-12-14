@@ -470,6 +470,10 @@
   }
 
   .valid-label { font-size: 0.65rem; color: var(--muted); }
+  .offer-link { display: block; margin-top: 6px; text-align: center; font-size: 0.75rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .offer-ad-note { font-size: 0.6rem; color: var(--muted); text-align: center; }
+  .img-credit { display: block; margin-top: 2px; font-size: 0.55rem; color: var(--muted); text-align: center; text-decoration: none; }
+  .product-modal-links { margin: 8px 0; }
 
   .offer-name {
     font-size: 0.9rem;
@@ -1922,6 +1926,7 @@ async function registerPush() {
         <span class="product-modal-price-new" id="productModalPriceNew"></span>
         <span class="product-modal-price-old" id="productModalPriceOld"></span>
       </div>
+      <div class="product-modal-links" id="productModalLinks"></div>
 
       <!-- Aktions-Buttons -->
       <button class="product-modal-add-btn" id="productModalAddBtn" onclick="addToCartFromModal()"></button>
@@ -2071,7 +2076,7 @@ async function registerPush() {
 <h2 style="margin:18px 0 10px;font-size:1.2rem;">So funktioniert Deal Radar</h2>
 <p style="margin-bottom:14px;">Du öffnest die Seite, siehst sofort die aktuellen Angebote, filterst nach deinem Lieblings-Supermarkt oder durchsuchst gezielt nach Produkten. Mit einem Klick fügst du interessante Angebote zu deinem Warenkorb hinzu — der dient als persönliche Einkaufsliste, die du beim Einkauf einfach am Handy abhakst. Wer Deal Radar wie eine App nutzen möchte, kann die Seite über den Browser zum Startbildschirm hinzufügen.</p>
 <h2 style="margin:18px 0 10px;font-size:1.2rem;">Aktualität und Datenquellen</h2>
-<p style="margin-bottom:14px;">Die Angebote werden wöchentlich gepflegt. Aktuell arbeiten wir mit kuratierten Daten, weil die offiziellen Schnittstellen der Supermarkt-Ketten nicht öffentlich zugänglich sind. Mittelfristig planen wir eine vollautomatische Anbindung. Die Angebote spiegeln die Wochenprospekte der jeweiligen Ketten wider, die montags bundesweit starten. Regionale Abweichungen können vorkommen — im Zweifel lohnt sich immer ein kurzer Blick in den Original-Prospekt der Kette.</p>
+<p style="margin-bottom:14px;">Die Angebote werden automatisch viermal pro Woche (montags, mittwochs, donnerstags und samstags) aus den offiziellen Partnerprogrammen der Händler übernommen, inklusive der dort freigegebenen Produktbilder. Das sind Angebote aus den Online-Shops der Händler; Links dorthin sind Affiliate-Links und als Anzeige gekennzeichnet. Für die Filial-Angebote aus den Wochenprospekten verlinken wir direkt auf die Original-Prospekte der Ketten, weil es dafür keine offizielle, frei nutzbare Schnittstelle gibt. Ist ein Datenstand älter als eine Woche, blenden wir ihn automatisch aus, statt veraltete Preise anzuzeigen.</p>
 <h2 style="margin:18px 0 10px;font-size:1.2rem;">Für wen ist Deal Radar gedacht?</h2>
 <p>Für Familien, die ihren Wocheneinkauf planen wollen. Für Studierende und Berufseinsteiger, die jeden Euro zweimal umdrehen. Für Rentner, die Übersicht statt Werbeflut suchen. Und für alle, die sich nicht durch zehn Prospekt-Apps mit Tracking, Push-Benachrichtigungen und Anmeldepflicht kämpfen wollen.</p>
 </section>
@@ -2132,49 +2137,6 @@ const CHAINS = [
   { id: 'denns',      name: "Denn's Biomarkt", color: '#FFD600', emoji: '🌱', url: 'https://www.denns-biomarkt.de/angebote/' },
 ];
 
-const OFFER_IMAGES = {
-  1:  'photo-1550583724-b2692b85b150',
-  2:  'photo-1589985270826-4b7bb135bc9d',
-  3:  'photo-1600271886742-f049cd451bba',
-  4:  'photo-1615937691194-97dac3ab3575',
-  5:  'photo-1486297678162-eb2a19b0a32d',
-  6:  'photo-1488477181946-6428a0291777',
-  7:  'photo-1574323347407-f5e1ad6d020b',
-  8:  'photo-1474979266404-7eaacbcd87c5',
-  9:  'photo-1512621776951-a57141f2eefd',
-  10: 'photo-1582058091597-8a365b3ee049',
-  11: 'photo-1582722872445-44dc5f7e3c8f',
-  12: 'photo-1509440159596-0249088772ff',
-  13: 'photo-1519708227418-c8fd9a32b7a2',
-  14: 'photo-1583947215259-38e31be8751f',
-  15: 'photo-1565958011703-44f9829ba187',
-  16: 'photo-1506459226888-f25e4eb38a49',
-  17: 'photo-1548839140-29a749e1cf4d',
-  18: 'photo-1511381939415-e44a7e38af47',
-  19: 'photo-1554866585-cd94860890b7',
-  20: 'photo-1565299624946-b28f40a0ae38',
-  31: 'photo-1555939594-58d7cb561ad1',
-  32: 'photo-1563636619-e9143da7973b',
-  33: 'photo-1618164435735-413d3b066c9d',
-  34: 'photo-1517093157656-b9eccef91cb1',
-  35: 'photo-1576867757603-05b134ebc379',
-  36: 'photo-1488477181946-6428a0291777',
-  37: 'photo-1559715745-e1b33a271f8f',
-  38: 'photo-1621506289937-a8e4df240d0b',
-  39: 'photo-1607532941433-304659e8198a',
-  40: 'photo-1571068316344-75bc76f77890',
-  41: 'photo-1563636619-e9143da7973b',
-  42: 'photo-1548940740-204726a19be3',
-  43: 'photo-1596699672067-3b0e0cf8afe3',
-  44: 'photo-1551538827-9c037cb4f32a',
-  45: 'photo-1518977676601-b53f82aba655',
-  46: 'photo-1583947581924-860bda6a26df',
-  47: 'photo-1464965911861-746a04b4bca6',
-  48: 'photo-1474979266404-7eaacbcd87c5',
-  49: 'photo-1547592166-23ac45744acd',
-  50: 'photo-1621939514649-280e2ee25f60',
-};
-
 // ─── DATE HELPERS ─────────────────────────────────────────────────────────────
 
 function getMondayOfWeek(year, week) {
@@ -2198,121 +2160,55 @@ const currentKW = getISOWeek(today);
 const currentYear = today.getFullYear();
 const currentDayOfWeek = today.getDay() === 0 ? 6 : today.getDay() - 1;
 
-// ─── OFFER DATA ───────────────────────────────────────────────────────────────
+// ─── ANGEBOTSDATEN (automatisch erzeugt) ──────────────────────────────────────
+// data/offers.json wird von scripts/update-offers.mjs per GitHub Actions
+// (Mo, Mi, Do, Sa) aus offiziellen Awin-Partnerfeeds erzeugt. Ist die Datei
+// abgelaufen, zeigt die Seite bewusst KEINE Preise an, statt alte Preise als
+// aktuell darzustellen.
 
-function buildOffersForWeek(year, kw) {
-  const monday = getMondayOfWeek(year, kw);
-  function d(n) { const dt = new Date(monday); dt.setDate(monday.getDate() + n); return dt; }
-  function fmt(dt) { return dt.toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' }); }
-  function fmtFull(dt) { return dt.toISOString().split('T')[0]; }
-  const mo = d(0), di = d(1), mi = d(2), do_ = d(3), fr = d(4), sa = d(5);
-  // ── KW 20 (11.05.–16.05.2026) – manuell aktualisiert ──
-  // Jeden Montag hier die neuen Angebote aus den Prospekten eintragen.
-  // Bilder kommen aus dem Ordner "bilder/" (kleingeschrieben).
-  // Aktuell: placeholder.jpg für alle – tausche die Dateinamen später einzeln aus.
-  return [
-    { id:1,  chain:'aldi-sued', name:'Erdbeeren lose 500g',                cat:'obst',      emoji:'🍓', pricew:2.99, pricea:3.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:true,  label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:2,  chain:'aldi-sued', name:'Gurke Stück',                         cat:'gemuese',   emoji:'🥒', pricew:0.49, pricea:0.89, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:3,  chain:'aldi-sued', name:'Spargel weiß 500g',                   cat:'gemuese',   emoji:'🌿', pricew:3.79, pricea:5.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:4,  chain:'aldi-sued', name:'Mini-Romarispentomaten 300g',         cat:'gemuese',   emoji:'🍅', pricew:1.11, pricea:1.69, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:true,  label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:5,  chain:'aldi-sued', name:'Spitzpaprika rot 500g',               cat:'gemuese',   emoji:'🌶️', pricew:1.49, pricea:2.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:6,  chain:'aldi-sued', name:'Pfirsiche 500g',                      cat:'obst',      emoji:'🍑', pricew:1.79, pricea:2.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:7,  chain:'aldi-sued', name:'BBQ Hähnchen-Schenkelsteaks 500g',   cat:'fleisch',   emoji:'🍗', pricew:3.29, pricea:3.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:true,  label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:8,  chain:'aldi-sued', name:'BBQ Schweinsteaks 1kg',               cat:'fleisch',   emoji:'🥩', pricew:6.99, pricea:9.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:true,  label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:9,  chain:'aldi-sued', name:'BBQ-Sauce 300ml',                     cat:'sonstiges', emoji:'🍯', pricew:0.89, pricea:1.39, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:10, chain:'aldi-sued', name:'BBQ Holzkohle-Briketts 3kg',          cat:'sonstiges', emoji:'🔥', pricew:2.79, pricea:3.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:11, chain:'rewe',      name:'Volvic Naturelle 1,5L',               cat:'getraenke', emoji:'💧', pricew:0.65, pricea:1.25, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:12, chain:'rewe',      name:'Géramont Weichkäse 150-200g',         cat:'milch',     emoji:'🧀', pricew:2.22, pricea:3.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:13, chain:'rewe',      name:'Milka Schokolade 87-95g',             cat:'sonstiges', emoji:'🍫', pricew:0.99, pricea:1.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:14, chain:'rewe',      name:'Pringles Chips 185g',                 cat:'sonstiges', emoji:'🥔', pricew:1.89, pricea:2.79, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:15, chain:'rewe',      name:'Krombacher Pils 0,5L Dose',           cat:'getraenke', emoji:'🍺', pricew:0.65, pricea:0.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:16, chain:'rewe',      name:'Coppenrath & Wiese Goldstücke 450g', cat:'sonstiges', emoji:'🥐', pricew:1.29, pricea:2.29, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:true,  label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:17, chain:'rewe',      name:'Hähnchen-Geschnetzeltes 400g',        cat:'fleisch',   emoji:'🍗', pricew:3.79, pricea:4.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:18, chain:'rewe',      name:'Lachsforellenfilet 499g',             cat:'fisch',     emoji:'🐟', pricew:6.99, pricea:9.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:19, chain:'rewe',      name:'Bio-Joghurt Natur 2x150g',            cat:'milch',     emoji:'🥛', pricew:0.69, pricea:0.90, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:20, chain:'rewe',      name:'Putenschnitzel Wiener Art 500g',      cat:'fleisch',   emoji:'🥩', pricew:4.99, pricea:5.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:21, chain:'kaufland',  name:'Paprika XXL Mix 1kg',                 cat:'gemuese',   emoji:'🫑', pricew:2.49, pricea:3.99, validFrom:fmtFull(mo), validTo:fmtFull(mi), weekOnly:false, label:`${fmt(mo)} – ${fmt(mi)}` },
-    { id:22, chain:'kaufland',  name:'Coca-Cola oder Fanta 2L',             cat:'getraenke', emoji:'🥤', pricew:1.29, pricea:2.19, validFrom:fmtFull(mo), validTo:fmtFull(mi), weekOnly:false, label:`${fmt(mo)} – ${fmt(mi)}` },
-    { id:23, chain:'kaufland',  name:'Nescafé Gold 190-200g',               cat:'sonstiges', emoji:'☕', pricew:6.79, pricea:11.99, validFrom:fmtFull(mo), validTo:fmtFull(mi), weekOnly:true,  label:`${fmt(mo)} – ${fmt(mi)}` },
-    { id:24, chain:'kaufland',  name:'Dr. Oetker Vitalis Müsli 330-600g',  cat:'sonstiges', emoji:'🥣', pricew:1.99, pricea:3.99, validFrom:fmtFull(mo), validTo:fmtFull(mi), weekOnly:false, label:`${fmt(mo)} – ${fmt(mi)}` },
-    { id:25, chain:'kaufland',  name:'Ehrmann High Protein Pudding 200g',   cat:'milch',     emoji:'🍮', pricew:0.88, pricea:1.49, validFrom:fmtFull(mo), validTo:fmtFull(mi), weekOnly:false, label:`${fmt(mo)} – ${fmt(mi)}` },
-    { id:26, chain:'kaufland',  name:'Salakis Schafskäse/Feta 150-180g',    cat:'milch',     emoji:'🧀', pricew:1.79, pricea:3.99, validFrom:fmtFull(mo), validTo:fmtFull(mi), weekOnly:true,  label:`${fmt(mo)} – ${fmt(mi)}` },
-    { id:27, chain:'kaufland',  name:'Zuckermais 2 Stück',                  cat:'gemuese',   emoji:'🌽', pricew:1.99, pricea:2.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:28, chain:'kaufland',  name:'Bratpaprika 200g',                    cat:'gemuese',   emoji:'🌶️', pricew:0.99, pricea:1.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:29, chain:'kaufland',  name:'Zucchini je kg',                      cat:'gemuese',   emoji:'🥬', pricew:0.99, pricea:2.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:30, chain:'kaufland',  name:'Auberginen je kg',                    cat:'gemuese',   emoji:'🍆', pricew:1.99, pricea:3.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:31, chain:'kaufland',  name:'Müller Buttermilch 600g',             cat:'milch',     emoji:'🥛', pricew:0.59, pricea:0.99, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:32, chain:'kaufland',  name:'Hochland Schmelzkäse 150-200g',       cat:'milch',     emoji:'🧀', pricew:1.99, pricea:2.69, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:33, chain:'penny',     name:'Rispentomaten je kg',                 cat:'gemuese',   emoji:'🍅', pricew:1.49, pricea:2.29, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:34, chain:'penny',     name:'Grüne Birnen je kg',                  cat:'obst',      emoji:'🍐', pricew:2.22, pricea:3.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:35, chain:'penny',     name:'Aubergine 2 Stück',                   cat:'gemuese',   emoji:'🍆', pricew:1.00, pricea:1.79, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:36, chain:'penny',     name:'Géramont Weichkäse 200g',             cat:'milch',     emoji:'🧀', pricew:1.99, pricea:3.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:true,  label:`${fmt(mo)} – ${fmt(sa)}` },
-    { id:37, chain:'penny',     name:'Red Bull Energy Drink 250ml',         cat:'getraenke', emoji:'⚡', pricew:0.99, pricea:1.49, validFrom:fmtFull(mo), validTo:fmtFull(sa), weekOnly:false, label:`${fmt(mo)} – ${fmt(sa)}` },
-  ];
-}
+const OFFERS_URL = 'data/offers.json';
 
-// ─── MARKTGURU LIVE OFFERS ────────────────────────────────────────────────────
+function cleanText(s) { return String(s || '').replace(/[<>]/g, '').trim(); }
+function cleanUrl(u) { return /^https:\/\//i.test(u || '') ? String(u).replace(/"/g, '%22') : null; }
 
 async function fetchLiveOffers() {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 5000); // 5s timeout
+  const timer = setTimeout(() => controller.abort(), 8000);
   let res;
   try {
-    res = await fetch('https://api.marktguru.de/api/v1/offers?as=web&limit=100&offset=0', {
-      headers: { 'x-apikey': 'wB9MkCNNpJwbKSNBjTCHkTmBIgrR5hfzGEyUPgVp' },
-      signal: controller.signal
-    });
+    res = await fetch(OFFERS_URL, { cache: 'no-store', signal: controller.signal });
   } finally {
     clearTimeout(timer);
   }
   if (!res.ok) throw new Error('HTTP ' + res.status);
   const json = await res.json();
-  const items = Array.isArray(json) ? json : (json.offers || json.data?.offers || []);
-  if (!items.length) throw new Error('Keine Angebote in API-Antwort');
-
-  const CHAIN_MAP = {
-    'aldi süd':'aldi-sued', 'aldi sued':'aldi-sued', 'aldi nord':'aldi-nord',
-    'aldi':'aldi-sued', 'lidl':'lidl', 'penny':'penny', 'rewe':'rewe',
-    'edeka':'edeka', 'kaufland':'kaufland', 'netto':'netto', 'tegut':'tegut',
-    'globus':'globus', 'marktkauf':'marktkauf', 'hit':'hit',
-    'alnatura':'alnatura', "denn's biomarkt":'denns', 'denns':'denns'
-  };
-
-  function inferCat(name) {
-    const n = name.toLowerCase();
-    if (/milch|butter|k[äa]se|joghurt|quark|sahne|frischk[äa]se/.test(n)) return 'milch';
-    if (/fleisch|wurst|schinken|h[äa]hnchen|steak|hackfleisch/.test(n)) return 'fleisch';
-    if (/wasser|cola|bier|wein|saft|drink|kaffee|tee|espresso/.test(n)) return 'getraenke';
-    if (/schokolade|bonbon|gummi|kuchen|torte|keks|chips|snack|riegel/.test(n)) return 'sues';
-    if (/bio|[öo]ko|organic/.test(n)) return 'bio';
-    if (/waschmittel|sp[üu]lmittel|reiniger|putzmittel|toilettenpapier/.test(n)) return 'haushalt';
-    return 'sonstiges';
+  const expires = json.expiresAt ? new Date(json.expiresAt) : null;
+  if (!expires || expires < new Date()) {
+    state.dataStatus = 'stale';
+    state.lastUpdated = json.generatedAt || null;
+    return [];
   }
-
-  const CAT_EMOJI = { milch:'🥛', fleisch:'🥩', getraenke:'🥤', sues:'🍬', bio:'🌿', haushalt:'🧹', sonstiges:'🛒' };
-
-  const monday = getMondayOfWeek(state.year, state.kw);
-  const saturday = new Date(monday); saturday.setDate(monday.getDate() + 5);
-  function fmtFull(dt) { return dt.toISOString().split('T')[0]; }
-  function fmt(dt) { return dt.toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' }); }
-
-  return items.map((item, i) => {
-    const retailerName = (item.retailer?.name || item.advertiser?.name || '').toLowerCase();
-    const chain = CHAIN_MAP[retailerName] || 'rewe';
-    const pricew = typeof item.price === 'object' ? (item.price?.amount ?? 0) : (item.price ?? 0);
-    const regularPrice = item.regularPrice?.amount ?? 0;
-    const pricea = regularPrice > pricew ? regularPrice : Math.round(pricew * 1.3 * 100) / 100;
-    const validFrom = item.validFrom || fmtFull(monday);
-    const validTo = item.validTo || fmtFull(saturday);
-    const label = `${fmt(new Date(validFrom))} – ${fmt(new Date(validTo))}`;
-    const cat = inferCat(item.name || '');
-    return {
-      id: i + 1, chain, name: item.name || '', cat,
-      emoji: CAT_EMOJI[cat] || '🛒', pricew, pricea,
-      validFrom, validTo, weekOnly: true, label,
-      image: item.images?.[0]?.url || null
-    };
+  // Händler aus den Feeds, die index.html noch nicht kennt, ergänzen
+  (json.merchants || []).forEach(m => {
+    if (!CHAINS.some(c => c.id === m.id)) {
+      CHAINS.push({ id: m.id, name: cleanText(m.name), color: '#555b6e', emoji: '🛍️', url: null });
+    }
   });
+  const today = new Date().toISOString().slice(0, 10);
+  const offers = (json.offers || [])
+    .filter(o => o.pricew > 0 && o.pricea > o.pricew && (!o.validTo || o.validTo >= today))
+    .map(o => ({
+      ...o,
+      name: cleanText(o.name),
+      label: cleanText(o.label),
+      url: cleanUrl(o.url),
+      image: cleanUrl(o.image),
+      imageLink: cleanUrl(o.imageLink),
+      imageCredit: cleanText(o.imageCredit),
+    }));
+  state.dataStatus = offers.length ? 'ok' : 'stale';
+  state.lastUpdated = json.generatedAt || null;
+  return offers;
 }
 
 // ─── SAFE STORAGE (Safari file:// fix) ───────────────────────────────────────
@@ -2335,6 +2231,7 @@ let state = {
   searchOpen: false,
   searchQuery: '',
   offers: [],
+  dataStatus: 'loading',         // 'ok' | 'stale' | 'loading'
   cart: {},
   cartOpen: false,
   profile: { name: '', email: '', chains: [], frequency: 'daily', active: false },
@@ -2355,23 +2252,6 @@ let state = {
   priceComparisons: {},
 };
 
-async function loadLiveDeals() {
-  try {
-    const res = await fetch('/api/deals');
-    const json = await res.json();
-    if (json.deals && json.deals.length > 0) {
-      state.offers = json.deals;
-      state.lastUpdated = new Date().toISOString();
-      console.log('[DealRadar] Live-Daten geladen:', json.deals.length, 'Angebote');
-      render();
-      return true;
-    }
-  } catch(e) {
-    console.log('[DealRadar] Live-Daten nicht verfügbar, lade Demo-Daten');
-  }
-  return false;
-}
-
 async function reloadOffers() {
   const main = document.getElementById('mainContent');
   if (main) main.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;gap:1rem;color:var(--text-muted)">
@@ -2380,10 +2260,11 @@ async function reloadOffers() {
   </div>`;
   try {
     const offers = await fetchLiveOffers();
-    state.offers = offers.length ? offers : buildOffersForWeek(state.year, state.kw);
+    state.offers = offers;
   } catch (e) {
-    console.warn('Marktguru-API nicht verfügbar, nutze Demo-Daten:', e);
-    state.offers = buildOffersForWeek(state.year, state.kw);
+    console.warn('[DealRadar] Angebotsdaten nicht verfügbar:', e);
+    state.offers = [];
+    state.dataStatus = 'stale';
   }
   Object.keys(state.cart).forEach(id => {
     const offer = state.offers.find(o => o.id === parseInt(id));
@@ -2401,88 +2282,7 @@ async function reloadOffers() {
   } else if (window.location.hash === '#datenschutz') {
     openLegalPage('datenschutz');
   }
-  loadLiveDeals();     // update with live data in background after initial render
 })();
-
-async function loadOffersFromAPI() {
-  const CHAIN_MAP = {
-    'aldi süd':'aldi-sued','aldi sued':'aldi-sued','aldi süd':'aldi-sued',
-    'aldi nord':'aldi-nord','aldi':'aldi-sued','lidl':'lidl','penny':'penny',
-    'rewe':'rewe','edeka':'edeka','kaufland':'kaufland','netto':'netto',
-    'tegut':'tegut','globus':'globus','marktkauf':'marktkauf','hit':'hit',
-    'alnatura':'alnatura',"denn's biomarkt":'denns','denns':'denns'
-  };
-
-  const CACHE_KEY = 'dealradar_live_offers';
-  const CACHE_TTL = 3 * 60 * 60 * 1000; // 3 Stunden
-
-  // Spinner anzeigen
-  const main = document.getElementById('mainContent');
-  main.innerHTML = `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;gap:1rem;color:var(--text-muted)">
-    <div style="width:40px;height:40px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite"></div>
-    <span style="font-size:.9rem">Lade aktuelle Angebote...</span>
-  </div>`;
-
-  try {
-    // Cache prüfen
-    const cached = sessionStorage.getItem(CACHE_KEY);
-    if (cached) {
-      const { ts, offers } = JSON.parse(cached);
-      if (Date.now() - ts < CACHE_TTL && offers.length) {
-        state.offers = offers;
-        detectPriceComparisons();
-        render();
-        return;
-      }
-    }
-
-    // Live-Daten über Vercel Serverless Function holen (kein CORS-Problem)
-    const res = await fetch('/api/deals');
-    const json = await res.json();
-
-    if (json.source === 'live' && json.data?.offers?.length > 0) {
-      const monday = getMondayOfWeek(state.year, state.kw);
-      function fmtFull(dt) { return dt.toISOString().split('T')[0]; }
-      function fmt(dt) { return dt.toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' }); }
-      const saturday = new Date(monday); saturday.setDate(monday.getDate() + 5);
-
-      const mapped = json.data.offers.map((item, i) => {
-        // Marktguru liefert je nach Endpoint retailer oder advertiser
-        const retailerName = (item.advertiser?.name || item.retailer?.name || '').toLowerCase();
-        const chain = CHAIN_MAP[retailerName] || 'rewe';
-        const pricew = item.price?.amount ?? item.price ?? 0;
-        const pricea = item.regularPrice?.amount > pricew
-          ? item.regularPrice.amount
-          : Math.round(pricew * 1.3 * 100) / 100;
-        const validFrom = item.validFrom || item.validTo
-          ? (item.validFrom || fmtFull(monday))
-          : fmtFull(monday);
-        const validTo = item.validTo || fmtFull(saturday);
-        const label = `${fmt(new Date(validFrom))} – ${fmt(new Date(validTo))}`;
-        return {
-          id: i + 1, chain, name: item.name || item.title || '', cat: item.category?.name || 'sonstiges',
-          emoji: '🛒', pricew, pricea, validFrom, validTo, weekOnly: true, label,
-          image: item.images?.[0]?.url || item.image?.url || item.imageUrl || null
-        };
-      });
-
-      if (mapped.length) {
-        state.offers = mapped;
-        // Im sessionStorage cachen
-        try {
-          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), offers: mapped }));
-        } catch (_) {}
-        detectPriceComparisons();
-        console.log(`✅ ${mapped.length} Live-Angebote geladen`);
-      }
-    }
-    // Wenn source === 'fallback' oder leer: bestehende Mock-Daten bleiben erhalten
-  } catch (e) {
-    console.warn('Live-Daten nicht verfügbar, nutze Mock-Daten:', e);
-  }
-
-  render();
-}
 
 // ─── HELPERS ─────────────────────────────────────────────────────────────────
 
@@ -2505,7 +2305,7 @@ function filteredOffers(dayIndex) {
   const offers = state.offers.filter(o =>
     (state.activeChains.size === 0 || state.activeChains.has(o.chain)) &&
     (state.activeCategories.size === 0 || state.activeCategories.has(o.cat)) &&
-    (o.pricew <= state.priceMax) &&
+    (state.priceMax >= 20 || o.pricew <= state.priceMax) &&
     (o.pricew >= state.priceMin) &&
     (discountPct(o) >= state.minDiscount) &&
     (!plzChains || plzChains.includes(o.chain)) &&
@@ -2522,10 +2322,36 @@ function sortOffers(offers) {
   return offers;
 }
 
-function getImgUrl(id, size = 300) {
-  const photoId = OFFER_IMAGES[id];
-  if (!photoId) return null;
-  return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=${size}&h=${size}&q=75`;
+function getImgUrl(id) {
+  const offer = state.offers.find(o => o.id === id);
+  return offer && offer.image ? offerImgSrc(offer) : null;
+}
+
+// Bildquelle: lizenzierte Feed-/Open-Food-Facts-URL (https) oder lokale Datei aus bilder/
+function offerImgSrc(offer) {
+  if (!offer.image) return 'bilder/placeholder.jpg';
+  return /^https:\/\//i.test(offer.image) ? offer.image : `bilder/${offer.image}`;
+}
+
+// Affiliate-Link (als Anzeige gekennzeichnet) und Bildnachweis
+function renderOfferLinks(offer) {
+  let html = '';
+  if (offer.url) {
+    html += `<a class="offer-link" href="${offer.url}" target="_blank" rel="sponsored nofollow noopener">${t('toOffer')} ↗</a>
+      <div class="offer-ad-note">${t('adNote')}</div>`;
+  }
+  if (offer.image && offer.imageCredit) {
+    html += offer.imageLink
+      ? `<a class="img-credit" href="${offer.imageLink}" target="_blank" rel="noopener">${t('imgCredit')}: ${offer.imageCredit}</a>`
+      : `<div class="img-credit">${t('imgCredit')}: ${offer.imageCredit}</div>`;
+  }
+  return html;
+}
+
+// Hinweis, wenn keine aktuellen Angebotsdaten vorliegen
+function renderNoDataNotice() {
+  if (state.offers.length || state.dataStatus === 'loading') return '';
+  return `<div class="no-offers"><div class="icon">📰</div><p>${t('noCurrentData')}</p></div>`;
 }
 
 function getCartCount() {
@@ -2966,8 +2792,8 @@ function renderOfferCard(offer, query = '') {
   const cmpBadge = cmp
     ? `<div class="price-cmp-badge ${cmp.isCheapest ? 'cheapest' : 'compare'}">${cmp.isCheapest ? t('cheapest') : t('priceCompare')}</div>`
     : '';
-  // Bild aus bilder/-Ordner; Fallback auf placeholder.jpg, dann float-question
-  const imgSrc = `bilder/${offer.image || 'placeholder.jpg'}`;
+  // Bild: lizenzierte URL oder bilder/-Ordner; Fallback auf placeholder.jpg, dann float-question
+  const imgSrc = offerImgSrc(offer);
   const safeAlt = offer.name.replace(/"/g, '&quot;');
   return `<div class="offer-card${inCart ? ' in-cart' : ''}">
     <button class="fav-btn${isFav ? ' active' : ''}" onclick="toggleFavorite(${offer.id})">${isFav ? '❤️' : '🤍'}</button>
@@ -2995,6 +2821,7 @@ function renderOfferCard(offer, query = '') {
       <button class="shop-list-btn${onList ? ' on-list' : ''}" onclick="toggleShoppingItem_card(${offer.id})">
         ${onList ? t('onList') : t('toList')}
       </button>
+      ${renderOfferLinks(offer)}
     </div>
   </div>`;
 }
@@ -3020,7 +2847,7 @@ function renderHeuteTab(main) {
     <div class="section-title">${t('offerCount')(offers.length)} • ${getDayFull()[state.selectedDay]}</div>`;
   html += offers.length
     ? `<div class="offers-grid">${renderOffersWithAds(offers)}</div>`
-    : `<div class="no-offers"><div class="icon">🔍</div><p>${t('noOffers')}</p></div>`;
+    : (renderNoDataNotice() || `<div class="no-offers"><div class="icon">🔍</div><p>${t('noOffers')}</p></div>`);
   html += `</div>`;
   main.innerHTML = html;
   initProspektFallbacks();
@@ -3042,7 +2869,7 @@ function renderWocheTab(main) {
       <div class="offers-grid">${renderOffersWithAds(offers)}</div>
     </div>`;
   }
-  if (!any) html += `<div class="no-offers"><div class="icon">🔍</div><p>${t('noOffersWeek')}</p></div>`;
+  if (!any) html += renderNoDataNotice() || `<div class="no-offers"><div class="icon">🔍</div><p>${t('noOffersWeek')}</p></div>`;
   main.innerHTML = html + `</div>`;
   initProspektFallbacks();
 }
@@ -3053,7 +2880,7 @@ function renderProspekteTab(main) {
   const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
   const fmt = d => d.toLocaleDateString('de-DE', { day:'2-digit', month:'2-digit' });
   const plzChains = state.plzFilter ? getChainsForPlz(state.plzFilter) : null;
-  const chains = plzChains ? CHAINS.filter(c => plzChains.includes(c.id)) : CHAINS;
+  const chains = (plzChains ? CHAINS.filter(c => plzChains.includes(c.id)) : CHAINS).filter(c => c.url);
   let html = `<div class="section-title">${t('allBrochures')} • KW ${state.kw}</div>
     <div class="prospekt-grid" style="grid-template-columns:repeat(auto-fill,minmax(155px,1fr))">`;
   chains.forEach(c => {
@@ -3238,10 +3065,16 @@ function renderDatenschutzPage(main) {
     </p>
     <h2>7. Externe Angebotsdaten</h2>
     <p>
-      Zur Anzeige von Angeboten wird Ihre eingegebene Postleitzahl an einen
-      externen Dienst (u. a. Marktguru) übermittelt, um regionale Angebote
-      abzurufen. Es werden dabei keine weiteren personenbezogenen Daten
-      übertragen.
+      Die Angebotsdaten werden serverseitig aus den Partnerprogrammen der
+      Händler (Awin) abgerufen und als Datei auf unserem Server
+      bereitgestellt; Ihre Eingaben (z.&nbsp;B. Postleitzahl) werden dabei
+      nicht an Dritte übermittelt. Produktbilder werden direkt von den
+      Servern der Händler bzw. von Open Food Facts geladen; dabei wird Ihre
+      IP-Adresse technisch bedingt an diese Anbieter übertragen
+      (Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO). Wenn Sie auf „Zum Angebot“
+      klicken, werden Sie über das Awin-Netzwerk zum Händler weitergeleitet;
+      Awin setzt dabei eigene Tracking-Cookies, um die Vermittlung
+      zuzuordnen. Es gilt die Datenschutzerklärung von Awin.
     </p>
     <h2>8. Ihre Rechte</h2>
     <p>
@@ -3919,9 +3752,14 @@ function updateFlipbookControls() {
 function hideLoadingOverlay() {
   const overlay = document.getElementById('loadingOverlay');
   if (!overlay) return;
-  state.lastUpdated = new Date().toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' });
+  // Zeigt den Stand der Angebotsdaten, nicht die Ladezeit der Seite
   const lu = document.getElementById('lastUpdated');
-  if (lu) lu.textContent = `Zuletzt aktualisiert: ${state.lastUpdated} Uhr`;
+  if (lu) {
+    const d = state.lastUpdated ? new Date(state.lastUpdated) : null;
+    lu.textContent = d && !isNaN(d)
+      ? `Angebote aktualisiert: ${d.toLocaleDateString('de-DE', { weekday:'short', day:'2-digit', month:'2-digit' })}, ${d.toLocaleTimeString('de-DE', { hour:'2-digit', minute:'2-digit' })} Uhr`
+      : '';
+  }
   overlay.classList.add('hidden');
   setTimeout(() => overlay.remove(), 500);
 }
@@ -3955,6 +3793,10 @@ const translations = {
     location: 'Mein Standort', chooseWeekTitle: 'Kalenderwoche',
     close: 'Schließen', back: '← Zurück',
     noOffers: 'Keine Angebote für diesen Tag gefunden.',
+    noCurrentData: 'Gerade liegen keine geprüften aktuellen Angebote vor. Die Wochenprospekte der Ketten findest du unter „Prospekte“.',
+    toOffer: 'Zum Angebot',
+    adNote: 'Anzeige · Affiliate-Link',
+    imgCredit: 'Bild',
     noOffersWeek: 'Keine Angebote diese Woche gefunden.',
     cartEmpty: 'Dein Warenkorb ist leer.',
     cartHint: 'Füge Angebote hinzu und prüfe die Preise live.',
@@ -4013,6 +3855,10 @@ const translations = {
     location: 'My Location', chooseWeekTitle: 'Calendar Week',
     close: 'Close', back: '← Back',
     noOffers: 'No offers found for this day.',
+    noCurrentData: 'There are no verified current offers right now. You can find the chains\' weekly brochures under "Prospekte".',
+    toOffer: 'View offer',
+    adNote: 'Ad · affiliate link',
+    imgCredit: 'Image',
     noOffersWeek: 'No offers found for this week.',
     cartEmpty: 'Your cart is empty.',
     cartHint: 'Add offers and check prices live.',
@@ -4071,6 +3917,10 @@ const translations = {
     location: 'Konumum', chooseWeekTitle: 'Takvim Haftası',
     close: 'Kapat', back: '← Geri',
     noOffers: 'Bu gün için teklif bulunamadı.',
+    noCurrentData: 'Şu anda doğrulanmış güncel teklif yok. Zincirlerin haftalık broşürlerini "Prospekte" altında bulabilirsin.',
+    toOffer: 'Teklife git',
+    adNote: 'Reklam · ortaklık bağlantısı',
+    imgCredit: 'Görsel',
     noOffersWeek: 'Bu hafta için teklif bulunamadı.',
     cartEmpty: 'Sepetiniz boş.',
     cartHint: 'Teklif ekleyin ve fiyatları canlı takip edin.',
@@ -4240,7 +4090,7 @@ function openProductModal(offerId) {
   // Produktbild setzen: bilder/<dateiname>, Fallback auf placeholder.jpg
   const imgEl      = document.getElementById('productModalImg');
   const fallbackEl = document.getElementById('productModalFallback');
-  const imgSrc     = `bilder/${offer.image || 'placeholder.jpg'}`;
+  const imgSrc     = offerImgSrc(offer);
   imgEl.style.display    = 'block';
   fallbackEl.style.display = 'none';
   delete imgEl.dataset.fb; // onerror-Counter zurücksetzen
@@ -4261,6 +4111,7 @@ function openProductModal(offerId) {
   document.getElementById('productModalTitle').textContent    = offer.name;
   document.getElementById('productModalPriceNew').textContent = formatPrice(offer.pricew);
   document.getElementById('productModalPriceOld').textContent = formatPrice(offer.pricea);
+  document.getElementById('productModalLinks').innerHTML       = renderOfferLinks(offer);
 
   // Warenkorb-Button
   updateProductModalCartBtn();

@@ -1,0 +1,52 @@
+name: Angebote aktualisieren
+
+# Mo, Mi, Do und Sa um 05:00 UTC (06:00 Uhr Winterzeit / 07:00 Uhr Sommerzeit in Berlin).
+# Montag und Donnerstag starten die meisten neuen Wochenangebote.
+on:
+  schedule:
+    - cron: '0 5 * * 1,3,4,6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-offers
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Import-Skript testen
+        run: node --test scripts/update-offers.test.mjs
+
+      - name: Angebote aus Awin-Feeds holen
+        env:
+          AWIN_FEED_URLS: ${{ secrets.AWIN_FEED_URLS }}
+          MAX_PER_MERCHANT: ${{ vars.MAX_PER_MERCHANT || '40' }}
+          MIN_DISCOUNT: ${{ vars.MIN_DISCOUNT || '10' }}
+        run: |
+          if [ -z "$AWIN_FEED_URLS" ]; then
+            echo "::warning::Secret AWIN_FEED_URLS fehlt – es werden keine Angebote importiert."
+          fi
+          node scripts/update-offers.mjs
+
+      - name: Änderungen committen
+        run: |
+          if git diff --quiet -- data/offers.json; then
+            echo "Keine Änderungen."
+            exit 0
+          fi
+          git config user.name "deal-radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/offers.json
+          git commit -m "Angebote automatisch aktualisiert ($(date -u +%Y-%m-%d))"
+          git push
